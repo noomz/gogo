@@ -16,7 +16,7 @@ curl http://localhost:8080/api/url
 
 ## Create short URL (POST)
 ```bash
-curl -X POST -d '{"to":"http://opendream.co.th","alias":"opendream","private":false}' http://localhost:8080/api/url --header "Content-Type: application/json"
+curl -X POST -d '{"to":"http://example.com","alias":"example","private":false}' http://localhost:8080/api/url --header "Content-Type: application/json"
 ```
 If `private` is not specified then default value `false` will be used.
 
@@ -24,9 +24,9 @@ If `private` is not specified then default value `false` will be used.
 ```json
 {
   "id": "563f52892ea9df1b6b6bb7a9",
-  "to": "http://opendream.co.th",
+  "to": "http://example.com",
   "short": "NJpVgrOze",
-  "alias": "opendream",
+  "alias": "example",
   "passcode": "Y_5cce9M",
   "conditions": [],
   "private": false
@@ -36,13 +36,13 @@ You need to keep returned `id` and `passcode` to update short URL later.
 
 ## Update short URL (PUT)
 ```bash
-curl -X PUT -d '{"to":"http://opendream.co.th","alias":"new-opendream","passcode":"Y_5cce9M"}' http://localhost:8080/api/url/563f52892ea9df1b6b6bb7a9 --header "Content-Type: application/json"
+curl -X PUT -d '{"to":"http://example.com","alias":"new-example","passcode":"Y_5cce9M"}' http://localhost:8080/api/url/563f52892ea9df1b6b6bb7a9 --header "Content-Type: application/json"
 ```
 You can only update `to`, `alias` and `conditions`.
 
 ## Use condition for dynamic destination (PUT)
 ```bash
-curl -X PUT -d '{"conditions":[{"expression":"useragent.isMobile","to":"http://m.opendream.co.th"}]}' http://localhost:8080/api/url --header "Content-Type: application/json"
+curl -X PUT -d '{"conditions":[{"expression":"useragent.isMobile","to":"http://m.example.com"}]}' http://localhost:8080/api/url --header "Content-Type: application/json"
 ```
 You can use only one provided variable named `useragent` for now. And for the sake of readability, here is the above JSON.
 ```json
@@ -50,7 +50,7 @@ You can use only one provided variable named `useragent` for now. And for the sa
   "conditions": [
     {
       "expression": "useragent.isMobile",
-      "to": "http://m.opendream.co.th"
+      "to": "http://m.example.com"
     }
   ]
 }
